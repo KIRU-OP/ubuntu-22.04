@@ -1,0 +1,13 @@
+services:
+  ubuntu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kiru/ubuntu-22.04:latest
+    container_name: ubuntu-22-04
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    volumes:
+      - ./workspace:/workspace
